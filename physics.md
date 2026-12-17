@@ -15,3 +15,5 @@ the velocity is v(circ)=under_root(GM/r)
 a.transit method:In simple when planets pass,the star's brightness dips(0.01%)..we will detect that but sometimes it is too low to show in the simulation so i will use a noise model
 
 b.Radial velocity method:well the planet and both the start orbit a commomn center named bary center.their motion will cause shift in spectras of the incoming star.with this method via numerical calcualtionwe can derive the planets gravity and its mass!
+
+i will write the variables i used in this file.
