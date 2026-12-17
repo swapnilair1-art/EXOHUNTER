@@ -1,0 +1,19 @@
+use reqwest::blocking::Client;
+use std::error::Error;
+const TAP_URL: &str = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync";
+pub fn fetch_raw_json(adql:&str) -> Result<String, Box<dyn Error>> {
+let Client = Client::builder()
+     .timeout(std::time::Duration::from_secs(30))
+     .build()?;
+let response = Client
+    .get(TAP_URL)
+    .query(&[
+            ("query", adql),
+            ("format", "json"),
+         ]
+        )
+    .send()?
+    .error_for_status()?;
+let text = response.text()?;
+Ok(text)
+}
