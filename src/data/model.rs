@@ -28,11 +28,13 @@ use std::collections::HashMap;
  }
 
 impl TapResponse {
-    pub fn info_exoplanets(self) -> Vec<Exoplanet> {
+    pub fn into_exoplanets(self) -> Vec<Exoplanet> {
         let mut index: HashMap<String, usize> = HashMap::new();
-        for (i, col) in self.metadata.iter().enumerate(Vec::<Exoplanet>) {
+        for (i, col) in self.metadata.iter().enumerate() {
             index.insert(col.name.clone(), i);
         }
+        let mut out = Vec::with_capacity(self.data.len());
+        out
     }
     
 } 
