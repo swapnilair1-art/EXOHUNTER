@@ -26,3 +26,13 @@ use std::collections::HashMap;
       pub discover_year:Option<i32>,
       pub discovery_method:Option<String>,
  }
+
+impl TapResponse {
+    pub fn info_exoplanets(self) -> Vec<Exoplanet> {
+        let mut index: HashMap<String, usize> = HashMap::new();
+        for (i, col) in self.metadata.iter().enumerate(Vec::<Exoplanet>) {
+            index.insert(col.name.clone(), i);
+        }
+    }
+    
+} 
