@@ -1,10 +1,10 @@
 use serde::Deserialize;
-use std::collections::Hashmap;
+use std::collections::HashMap;
 
 #[derive(Debug, Deserialize)]
   pub struct TapResponse {
       pub metadata: Vec<MetadataColumn>,
-      pub data: Vec<Vec<serde_json::Vaue>>,
+      pub data: Vec<Vec<serde_json::Value>>,
 
   }
 
@@ -19,10 +19,10 @@ use std::collections::Hashmap;
   pub struct Exoplanet {
       pub name:String,
       pub host:String,
-      pub rade:option<f64>
-      pub distance_pc:option<f64>,
-      pub orbital_period_days:option<f64>,
-      pub mass_earth:option<f64>,
-      pub discover_year:option<i32>,
-      pub discovery_method:option<String>
+      pub radius_earth:Option<f64>,
+      pub distance_pc:Option<f64>,
+      pub orbital_period_days:Option<f64>,
+      pub mass_earth:Option<f64>,
+      pub discover_year:Option<i32>,
+      pub discovery_method:Option<String>,
  }
