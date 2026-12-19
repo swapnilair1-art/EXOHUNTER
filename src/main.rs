@@ -1,5 +1,5 @@
 mod data;
-use data::model::TapResponse
+use data::model::TapResponse;
 fn main (){
     let query = "SELECT pl_name,hostname,sy_dist,pl_orbper,pl_rade,pl_bmasse,disc_year,discoverymethod\
        FROM ps\
@@ -12,7 +12,7 @@ fn main (){
         eprintln!("Request failed: {e}");
         return;
     }
- }    
+ };   
 
 
 let parsed: TapResponse = match serde_json::from_str(&raw) {
