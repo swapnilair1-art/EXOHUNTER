@@ -76,7 +76,7 @@ impl TapResponse {
                     // ^ that's actually correct now — the struct field IS discovery_method
                     .and_then(|v| v.as_str())
                     .map(|s| s.to_string()),
-            });   // <-- pushed INSIDE the loop (was outside before)
+            });   ///////////fahhh:sob sob sobbb pushed INSIDE the loop (was outside before)
         }
         out
     }
