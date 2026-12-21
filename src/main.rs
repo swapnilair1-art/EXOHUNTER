@@ -4,7 +4,7 @@ mod data;
 mod sim;
 
 use sim::body::Body;
-use sim::integrator::verlet_step;
+use sim::integrate::verlet_step;
 
 fn main() {
     // Sun at origin, planet at 1 AU with circular orbit velocity
