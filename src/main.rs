@@ -11,19 +11,20 @@ const autopixels: f32 = 200.0;
 #[derive(Component)]
 struct Trail(Vec<[f64; 2]>);
 //ok now ig a main fucntion..
-//i am facing so many uncleared error i think i havent properly donwload bevy or like called from the std lib 
+//i am facing so many uncleared error i think i havent properly donwload bevy or like called from the std lib..i didnt save cargo.toml..maybe i am moving to vim
 fn main (){
     App::new()
-     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()})..default()})).insert_resource(simtime{dt:0.001}).add_systems(startup, setup).add_systems(fixedupdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
+     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()})..default()})).insert_resource(simtime{dt:0.001}).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
 }//i am not going to do allat
 #[derive(Resource)]
-struct simtime{
-    dt: f64,//um..ig it is okay..i need to reaersh a bit
+struct SimTime{
+    dt: f64,//um..ig it is okay..i need to research a bit
 }
 //i have to do two setup fn for one star and planet..ummokay
 fn setup(mut commands: Commands){
     commands.spawn((
         Body::new("Sun",1.0,[0.0,0.0],[0.0,0.0]),
+        //ig yeah i have use a derive ,macro here.
         SpriteBundle{
             sprite:Sprite{
                 color:Color::srgb(1.0,0.9,0.2),
@@ -66,18 +67,18 @@ fn draw_bodies(
     bodies:Query<(&Body, &mut Transform)>,
 ){
     for(body, mut tranform) in bodies.iter_mut(){
-        transform.translation.x = body.position[0] as f32 * autopixels;
-        transform.translation.y =  body.position[1] as f32 * autopixels;
+        tranform.translation.x = body.position[0] as f32 * autopixels;
+        tranform.translation.y =  body.position[1] as f32 * autopixels;
     
     }
 }
 //um the trail how do i do it ig same as draw bodies maybe i need to compline then
-fn draw_bodies(
+fn draw_trail(
     mut gizmos: Gizmos,
     mut query: Query<(&Body, &mut Trail)>,
 ){
-    for (body, mut trail) in query.iter.mut(){
-        trail.0.push(body,psition);
+    for (body, mut trail) in query.iter.r#mut(){ //i revomed the & from &mut and put r# bcs it is a raw identifier
+        trail.0.push(body,position);
         if trail.0.len()> 500 {
             trail.0.remove(0);
 
