@@ -1,4 +1,8 @@
-#[derive(Debug, Clone)]
+use bevy::prelude::Component;
+
+
+
+#[derive(Debug, Clone, Component)]
  pub struct Body {
     pub name: String,
     pub mass: f64,
@@ -31,7 +35,7 @@ pub fn acc_from(&self, other:&Body) -> [f64;2]{
    let _dy = other.position[0] - self.position[0];
    let _dy = other.position[1] - self.position[1];
    let r2 = _dx*_dx+_dy*_dy;
-   //IT IS SO BORING...i wanna cry man 
+   //IT IS SO BORING.. 
    let r = r2.sqrt();
    let r3= r2*r;
    //umm whatevr
