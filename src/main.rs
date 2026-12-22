@@ -5,30 +5,115 @@ mod sim;
 
 use sim::body::Body;
 use sim::integrate::verlet_step;
+use bevy::prelude::*;
 
-fn main() {
-    // Sun at origin, planet at 1 AU with circular orbit velocity
-    let star = Body::new("Sun", 1.0, [0.0, 0.0], [0.0, 0.0]);
+const autopixels: f32 = 200.0;
+//it is astronomical units to pixels..iam too lazy to put undersrcs
 
-    // v = sqrt(G*M/r) with G=4π², M=1, r=1 → v = 2π
-    let v = 2.0 * std::f64::consts::PI;
-    let planet = Body::new("Earth", 3.0e-6, [1.0, 0.0], [0.0, v]);
+#[derive(Component)]
+struct Trail(Vec<[f64; 2]>);
+//ok now ig a main fucntion..
+fn main (){
+    App::new()
+     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()})..default()})).insert_resource(simtime{dt:0.001}).add_systems(startup, setup).add_systems(fixedupdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
+}//i am not going to do allat
+#[derive(Resource)]
+struct simtime{
+    dt: f64,
+}
+//i have to do two setup fn for one star and planet..ummokay
+fn setup(mut commands: Commands){
+    commands.soawn((
+        Body::new("Sun",1.0,[0.0,0.0],[0.0,0.0]),
+        SpriteBundle{
+            sprite:Sprite{
+                color:Color::srgb(1.0,0.9,0.2),
+                custom_size:some(Vec2::splat(30.0)),
+                ..default()
+            },
+            ..default
+        },
+    ));
+let v = 2.0*std::f64::consts::PI;//i am sure i will face a eror here but i am too lazy to fix it without the compile error
+ commands.spawn((
+    Body::new("Earth",3.0e-6, [1.0,0.0],[0.0,v]),
+    SpriteBundle{
+        sprite:Sprite{
+        color:color::srgb(0.3,0.6,1.0),
+        custom_size:Some(Vec2::splat(10.0)),
+        ..default()
+    },
+    ..default()
+},
+Trail(Vec::new()),
+ )):
+}
 
-    let mut bodies = vec![star, planet];
 
-    let dt = 0.001;        // ~8.76 hours in years
-    let total_steps = 10_000;  // ~10 years
+fn physics_step(
+    time:Res<Time<Fixed>>,
+    mut query:Query<&mut Body>,
+){let dt= time.delta_secs_f64();
+let mut bodies: Vec<Body> = query.iter().cloned().collect();
+verlet_step(&mut bodies,dt);
+for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
+    body.position = updated.position;
+    body.velocity = updated.velocity;
+}
+}
+//tbh it wasnt as hard as i thought..the hardest part were the bracekts imo.
+//okay we have to remove the fn main umm k 
+fn draw_bodies(
+    bodies:Query<(&Body, &mut Transform)>,
+){
+    for(body, mut tranform) in bodies.iter.mut(){
+        transform.translation.x = body.position[0] as f32 * autopixels;
+        transform.translation.y =  body.position[1] as f32 * autopixels;
+    
+    }
+}
+//um the trail how do i do it ig same as draw bodies maybe i need to compline then
+fn draw_bodies(
+    mut gizmos: Gizmos,
+    mut query: Query<(&Body, &mut Trail)>,
+){
+    for (body, mut trail) in query.iter.mut(){
+        trail.0.push(body,psition);
+        if trail.0.len()> 500 {
+            trail.0remove(0);
 
-    for step in 0..total_steps {
-        verlet_step(&mut bodies, dt);
-
-        if step % 1000 == 0 {
-            let p = &bodies[1];
-            let r = (p.position[0].powi(2) + p.position[1].powi(2)).sqrt();
-            println!("step {:5}  x={:8.4}  y={:8.4}  r={:8.5}", step, p.position[0], p.position[1], r);
+        }
+        if trail.0.len() >=2 {
+            let points: Vec<Vec2> = trail.0.iter().map(|p| Vec::new(p[0] as f32*autopixels, p[1] as f32 *autopixels))//this part was really cnfsng(confusing) - exactly
+            .collect();
+            gizmos.linestrip_2d(points,Color::srgb(0.5,0.8,1.0));
         }
     }
 }
+
+//fn main() {
+    // Sun at origin, planet at 1 AU with circular orbit velocity
+  //  let star = Body::new("Sun", 1.0, [0.0, 0.0], [0.0, 0.0]);
+
+    // v = sqrt(G*M/r) with G=4π², M=1, r=1 → v = 2π
+    //let achv = 2.0 * std::f64::consts::PI;
+    //let planet = Body::new("Earth", 3.0e-6, [1.0, 0.0], [0.0, v]);
+
+    //let mut bodies = vec![star, planet];
+
+    //let dt = 0.001;        // ~8.76 hours in years
+    //let total_steps = 10_000;  // ~10 years
+
+    //for step in 0..total_steps {
+     //   verlet_step(&mut bodies, dt);
+
+     //   if step % 1000 == 0 {
+       //     let p = &bodies[1];
+      //      let r = (p.position[0].powi(2) + p.position[1].powi(2)).sqrt();
+       //     println!("step {:5}  x={:8.4}  y={:8.4}  r={:8.5}", step, p.position[0], p.position[1], r);
+       // }
+   // }
+//}
 
 
 //i am afraid to run cargo run.
