@@ -14,7 +14,7 @@ struct Trail(Vec<[f64; 2]>);
 //i am facing so many uncleared error i think i havent properly donwload bevy or like called from the std lib..i didnt save cargo.toml..maybe i am moving to vim
 fn main (){
     App::new()
-     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()})..default()})).insert_resource(simtime{dt:0.001}).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
+     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()}),..default()})).insert_resource(SimTime{dt:0.001}).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
 }//i am not going to do allat
 #[derive(Resource)]
 struct SimTime{
@@ -53,7 +53,7 @@ Trail(Vec::new()),
 fn physics_step(
     time:Res<Time<Fixed>>,
     mut query:Query<&mut Body>,
-){let dt= time.delta_seconds_f64();
+){let dt= time.delta_secs_f64();
 let mut bodies: Vec<Body> = query.iter().cloned().collect();
 verlet_step(&mut bodies,dt);
 for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
