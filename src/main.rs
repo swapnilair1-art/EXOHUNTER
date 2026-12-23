@@ -54,10 +54,24 @@ Trail(Vec::new()),
 fn physics_step(
     time:Res<Time<Fixed>>,
     mut query:Query<&mut Body>,
-){let dt= time.delta_secs_f64();
+    mut counter: Local<u32>
+){let dt= 0.001;
+    *counter += 1;
 let mut bodies: Vec<Body> = query.iter().cloned().collect();
+if *counter <= 3 {
+    for b in &bodies{
+        println!("[before step {}] {} pos=({:e}, {:e}) vel=({:e}, {:e}) mass={:e}",
+                *counter, b.name, b.position[0], b.position[1], b.velocity[0], b.velocity[1], b.mass);
+    }
+}
 verlet_step(&mut bodies, dt);
-for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
+if *counter <= 3 {
+    for b in &bodies{
+        println!("[after step {}] {} pos=({:e}, {:e})",
+                *counter, b.name, b.position[0], b.position[1]);
+    }
+}
+for (mut body, updated) y in query.iter_mut().zip(bodies.iter()){
     body.position = updated.position;
     body.velocity = updated.velocity;
 }
@@ -76,7 +90,7 @@ fn draw_bodies(
     }
     }
     if count == 0 {
-        println!("[draw] NO BODIES FOUND");
+        println!("[draw] NO BODIES FOUND")
     }
 }
 //um the trail how do i do it ig same as draw bodies maybe i need to compline then
