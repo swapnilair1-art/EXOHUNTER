@@ -2,7 +2,7 @@ use super::body::Body;
 
 //now i should put the computattion
 
-pub fn compute_acc(bodies: &mut [Body]) ->Vec<[f64;2]> {
+pub fn compute_acc(bodies: &[Body]) ->Vec<[f64;2]> {
     let n = bodies.len();
     let mut acc = vec![[0.0; 2]; n];
     for i in 0..n{
@@ -11,7 +11,7 @@ pub fn compute_acc(bodies: &mut [Body]) ->Vec<[f64;2]> {
             let a = bodies[i].acc_from(&bodies[j]);
             acc[i][0] += a[0];
     //imma cry here tbh
-            acc[i][1]+= a[1]
+            acc[i][1]+= a[1];
             //ugh almost almost almost
 
         }//wtf where do i put uh i forgot fshh

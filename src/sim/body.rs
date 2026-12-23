@@ -31,8 +31,6 @@ impl Body {
 //here come my favouriate part hehehehehehhehehehehehhehehehehehehehhehehehehehahahahhahahahahah
 pub fn acc_from(&self, other:&Body) -> [f64;2]{
    let dx = other.position[0] - self.position[0];
-   let dx = other.position[1] - self.position[1];
-   let dy = other.position[0] - self.position[0];
    let dy = other.position[1] - self.position[1];
    let r2 = dx*dx+dy*dy;
    //IT IS SO BORING.. 
