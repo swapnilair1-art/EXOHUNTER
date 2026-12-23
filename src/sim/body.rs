@@ -30,16 +30,16 @@ impl Body {
 
 //here come my favouriate part hehehehehehhehehehehehhehehehehehehehhehehehehehahahahhahahahahah
 pub fn acc_from(&self, other:&Body) -> [f64;2]{
-   let _dx = other.position[0] - self.position[0];
-   let _dx = other.position[1] - self.position[1];
-   let _dy = other.position[0] - self.position[0];
-   let _dy = other.position[1] - self.position[1];
-   let r2 = _dx*_dx+_dy*_dy;
+   let dx = other.position[0] - self.position[0];
+   let dx = other.position[1] - self.position[1];
+   let dy = other.position[0] - self.position[0];
+   let dy = other.position[1] - self.position[1];
+   let r2 = dx*dx+dy*dy;
    //IT IS SO BORING.. 
    let r = r2.sqrt();
    let r3= r2*r;
    //umm whatevr
    let factor = 4.0*std::f64::consts::PI*std::f64::consts::PI*other.mass/r3;
-   [factor*_dx,factor*_dy]
+   [ factor * dx, factor * dy]
  } //in this place i am crying fr and syncing with judaas while coding wow while it is my 7th hour sitting in the same place.
 }//a king with no crown-lady gaga
