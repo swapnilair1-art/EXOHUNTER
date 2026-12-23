@@ -18,6 +18,7 @@ fn main (){
 }//i am not going to do allat
 #[derive(Resource)]
 struct SimTime{
+
     dt: f64,//um..ig it is okay..i need to research a bit
 }
 //i have to do two setup fn for one star and planet..ummokay
@@ -64,12 +65,18 @@ for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
 //tbh it wasnt as hard as i thought..the hardest part were the bracekts imo.
 //okay we have to remove the fn main umm k 
 fn draw_bodies(
-   mut bodies:Query<(&Body, &mut Transform)>,
-){
+   mut bodies:Query<(&Body, &mut Transform)>
+){  let mut count = 0;
     for(body, mut transform) in bodies.iter_mut(){
         transform.translation.x = body.position[0] as f32 * autopixels;
         transform.translation.y =  body.position[1] as f32 * autopixels;
-    
+    count += 1;
+    if count <= 4{
+        println!("[draw] {}-> ({:.1}, {:.1}, {:.1})", body.name, transform.translation.x,transform.translation.y,transform.translation.z);
+    }
+    }
+    if count == 0 {
+        println!("[draw] NO BODIES FOUND");
     }
 }
 //um the trail how do i do it ig same as draw bodies maybe i need to compline then
