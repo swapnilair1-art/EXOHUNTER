@@ -14,7 +14,7 @@ struct Trail(Vec<[f64; 2]>);
 //i am facing so many uncleared error i think i havent properly donwload bevy or like called from the std lib..i didnt save cargo.toml..maybe i am moving to vim
 fn main (){
     App::new()
-     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280.0,720.0).into(),..default()}),..default()})).insert_resource(SimTime{dt:0.001}).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
+     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280,720).into(),..default()}),..default()})).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
 }//i am not going to do allat
 #[derive(Resource)]
 struct SimTime{
@@ -22,29 +22,29 @@ struct SimTime{
 }
 //i have to do two setup fn for one star and planet..ummokay
 fn setup(mut commands: Commands){
+    commands.spawn(Camera2d);
     commands.spawn((
         Body::new("Sun",1.0,[0.0,0.0],[0.0,0.0]),
         //ig yeah i have use a derive ,macro here.
-        SpriteBundle{
-            sprite:Sprite{
+        //for now i am removing SpriteBundle bcs it sayd that the new bevy version can all the fn directly by sprite::Sprite
+            Sprite{//i might remove sprite?...well new bevy dosent require sprite::Sprite
                 color:Color::srgb(1.0,0.9,0.2),
                 custom_size:Some(Vec2::splat(30.0)),
                 ..default()
             },
-            ..default
-        },
+            Transform::default(),
+        
     ));
 let v = 2.0*std::f64::consts::PI;//i am sure i will face a eror here but i am too lazy to fix it without the compile error
  commands.spawn((
     Body::new("Earth",3.0e-6, [1.0,0.0],[0.0,v]),
-    SpriteBundle{
-        sprite:Sprite{
+    Sprite{
         color:Color::srgb(0.3,0.6,1.0),
         custom_size:Some(Vec2::splat(10.0)),
-        ..default()
+        ..default() 
     },
-    ..default()
-},
+    Transform::default(),
+
 Trail(Vec::new()),
  ));
 }
@@ -55,7 +55,7 @@ fn physics_step(
     mut query:Query<&mut Body>,
 ){let dt= time.delta_secs_f64();
 let mut bodies: Vec<Body> = query.iter().cloned().collect();
-verlet_step(&mut bodies,dt);
+verlet_step(&mut bodies, dt);
 for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
     body.position = updated.position;
     body.velocity = updated.velocity;
@@ -64,11 +64,11 @@ for (mut body, updated) in query.iter_mut().zip(bodies.iter()){
 //tbh it wasnt as hard as i thought..the hardest part were the bracekts imo.
 //okay we have to remove the fn main umm k 
 fn draw_bodies(
-    bodies:Query<(&Body, &mut Transform)>,
+   mut bodies:Query<(&Body, &mut Transform)>,
 ){
-    for(body, mut tranform) in bodies.iter_mut(){
-        tranform.translation.x = body.position[0] as f32 * autopixels;
-        tranform.translation.y =  body.position[1] as f32 * autopixels;
+    for(body, mut transform) in bodies.iter_mut(){
+        transform.translation.x = body.position[0] as f32 * autopixels;
+        transform.translation.y =  body.position[1] as f32 * autopixels;
     
     }
 }
@@ -76,20 +76,22 @@ fn draw_bodies(
 fn draw_trail(
     mut gizmos: Gizmos,
     mut query: Query<(&Body, &mut Trail)>,
-){
-    for (body, mut trail) in query.iter.r#mut(){ //i revomed the & from &mut and put r# bcs it is a raw identifier
-        trail.0.push(body,position);
-        if trail.0.len()> 500 {
+) {
+    for (body, mut trail) in query.iter_mut() {
+        trail.0.push(body.position);
+        if trail.0.len() > 500 {
             trail.0.remove(0);
-
         }
-        if trail.0.len() >=2 {
-            let points: Vec<Vec2> = trail.0.iter().map(|p| Vec::new())//this part was really cnfsng(confusing) - exactly
-            .collect();
-            gizmos.linestrip_2d(points,Color::srgb(0.5,0.8,1.0));
-        
+        if trail.0.len() >= 2 {
+            let points: Vec<Vec2> = trail
+                .0
+                .iter()
+                .map(|p| Vec2::new(p[0] as f32 * autopixels, p[1] as f32 * autopixels))
+                .collect();
+            gizmos.linestrip_2d(points, Color::srgb(0.5, 0.8, 1.0));
+        }
     }
-}}
+}
 
 //fn main() {
     // Sun at origin, planet at 1 AU with circular orbit velocity
