@@ -55,7 +55,7 @@ fn physics_step(
     time:Res<Time<Fixed>>,
     mut query:Query<&mut Body>,
     mut counter: Local<u32>
-){let dt= 0.001;
+){let dt = 0.001;
     *counter += 1;
 let mut bodies: Vec<Body> = query.iter().cloned().collect();
 if *counter <= 3 {
@@ -71,7 +71,7 @@ if *counter <= 3 {
                 *counter, b.name, b.position[0], b.position[1]);
     }
 }
-for (mut body, updated) y in query.iter_mut().zip(bodies.iter()){
+for (mut body, updated)  in query.iter_mut().zip(bodies.iter()){
     body.position = updated.position;
     body.velocity = updated.velocity;
 }
