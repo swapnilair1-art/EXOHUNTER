@@ -4,85 +4,80 @@
     <i style="color: #000000aa; margin-bottom: 24px">Your Project Tagline Goes Here</i>
     <p>
         <a href="YOUR_VERSION_URL"><img src="https://img.shields.io/badge/version-0.0.1-blue?style=flat-square" alt="Version"></a>
-        <a href="YOUR_LICENSE_URL"><img src="https://img.shields.io/badge/license-LICENSE-green?style=flat-square" alt="License"></a>
+        <a href="https://github.com/swapnilair1-art/EXOHUNTER/blob/main/license/LICENSE"><img src="https://img.shields.io/badge/license-LICENSE-green?style=flat-square" alt="License"></a>
         <a href="YOUR_BUILD_URL"><img src="https://img.shields.io/badge/build-passing-brightgreen?style=flat-square" alt="Build Status"></a>
-        <a href="YOUR_DOWNLOADS_URL"><img src="https://img.shields.io/badge/downloads-0%2B-orange?style=flat-square" alt="Downloads"></a>
+        <a href="YOUR_DOWNLOADS"><img src="https://img.shields.io/badge/downloads-0%2B-orange?style=flat-square" alt="Downloads"></a>
     </p>
     <p style="margin-top: -12px">
-        <a href="https://google.com">Documentation</a> · <a href="https://google.com">Live Demo</a> · <a href="https://google.com">Report Bug</a>n    </p>
+        <a href="https://github.com/swapnilair1-art/EXOHUNTER/tree/main/docs">Documentation</a> · <a href="https://google.com">Live Demo</a> · <a "https://github.com/swapnilair1-art/EXOHUNTER/issues">Report Bug</a>    </p>
 </div>
 
 ## About 
-> This is a `short description` or a `tagline`, about to the **project** you are making. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
- 
-This is a rather exaplanative description for your project. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec eu nisl ultrices, semper augue non, ultricies massa. Sed vitae nunc non ipsum rutrum gravida id at eros. Maecenas ac tincidunt augue. Duis tincidunt ante sed nibh venenatis sagittis. Mauris faucibus mauris ipsum. Vestibulum mattis placerat urna, tincidunt ultricies augue condimentum ac. Mauris tincidunt dapibus venenatis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Cras sodales sapien at ante sodales, vitae placerat ex porttitor. 
- 
-## Demo 
-Take a closer look at this project and see how it works in action. 
-<br /> 
-Explore the live version of the project to experience its features, interface, and workflow firsthand. 
- 
-<p align="center"><a href="https://google.com"><img src="https://img.shields.io/badge/🚀_Live_Demo-Visit_Website-2ea44f?style=for-the-badge" alt="Live Demo"/></a></p><p align="center"><i>Want to explore the project locally? Clone the repository and follow the setup instructions below.</i></p> 
- 
+> EXOHUNTER is a `Rust-based` exoplanet simulation and visualization project built using the `Bevy` game engine.
+It integrates astronomical data acquisition with physics-based simulation to model and visualize celestial bodies and their orbital dynamics. The simulation uses an N-body approach to explore gravitational interactions and celestial motion, with Bevy's ECS (Entity Component System) architecture managing simulation entities and rendering.
+
 ## Game Info 
-> A short tag-line for the game 
+
+
+- **Astronomical Data Acquisition:** Fetches exoplanet data from an external astronomical data source.
+- **Data Processing:** Parses JSON responses into structured Rust data models using Serde.
+- **Celestial Body Representation:** Represents celestial bodies using physical properties such as mass, position and velocity.
+- **N-body Simulation:** Models gravitational interactions between multiple celestial bodies.
+- **Orbital Dynamics:** Simulates changes in celestial body positions and velocities over time.
+- **2D Visualization:** Uses the Bevy game engine to render and visualize the simulation.
+- **ECS Architecture:** Uses Bevy's Entity Component System to manage simulation entities and their t
+
+
  
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec eu nisl ultrices, semper augue non, ultricies massa. Sed vitae nunc non ipsum rutrum gravida id at eros. Maecenas ac tincidunt augue. 
- 
-### <img src="https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/svgs/solid/book-journal-whills.svg" width="20" height="12" alt="Story"> Story: 
-``` 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-Donec eu nisl ultrices, semper augue non, ultricies massa. 
-Sed vitae nunc non ipsum rutrum gravida id at eros. 
-Maecenas ac tincidunt augue. 
-Duis tincidunt ante sed nibh venenatis sagittis. 
-Mauris faucibus mauris ipsum. 
-Vestibulum mattis placerat urna, tincidunt ultricies augue condimentum ac. 
-Mauris tincidunt dapibus venenatis. 
-Class aptent taciti sociosqu ad litora torquent per conubia nostra, 
-per inceptos himenaeos. 
- ``` 
- 
-### src="https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/svgs/solid/gamepad.svg" width="20" height="12" alt="Gamepad"> Controls: 
-`WASD / Left Stick - Move` <br /> 
-`Shift / L3 - Run` <br /> 
-`Space / A (Cross) - Jump` <br /> 
-`C / B (Circle) - Crouch` <br /> 
-`E / X (Square) - Interact` <br /> 
-`Mouse / Right Stick - Look Around` <br /> 
-`Esc / Start (Options) - Pause` <br /> 
- 
-## Screenshot 
-_Display a few screenshot of you **working project**._ 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"> 
-<img src="https://placehold.co/600x400" style="height: 20vw; width: 32vw;" /> 
-<img src="https://placehold.co/600x400" style="height: 20vw; width: 32vw;" /> 
-<img src="https://placehold.co/600x400" style="height: 20vw; width: 32vw;" /> 
-<img src="https://placehold.co/600x400" style="height: 20vw; width: 32vw;" /> 
-<div>
- 
-## Installation 
-<div style="height: 1px; width: 100%;"></div> 
- 
-1. <p style="color: #000000aa; margin-left: 4px;">Clone the github repo and cd into the makedoc.</p>
- 
-``` 
-git clone https://github.com/thatfunnyred/makedoc.git 
-cd makedoc 
-``` 
- 
-1. <p style="color: #000000aa; margin-left: 4px;">Build the project using Build.sh present in the root dir.</p>
- 
-``` 
-./build.sh 
-``` 
- 
-1. <p style="color: #000000aa; margin-left: 4px;">Run the programme using the generated executable file in the test directory.</p>
- 
-``` 
-./test/makedoc.exe 
-``` 
- 
-## License 
-This is free software: you can redistribute it and/or modify it under the terms of the **"some"-clause** License. A copy of this license is provided in `LICENSE.txt`. 
- 
+## Installation
+
+### Prerequisites
+
+- 64-bit Linux (x86_64)
+- Rust toolchain and Cargo
+- Required system libraries for Bevy and its rendering/audio backends
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/swapnilair1-art/EXOHUNTER.git
+cd EXOHUNTER
+```
+
+### 2. Build the project
+
+Build the optimized release version using Cargo:
+
+```bash
+cargo build --release
+```
+
+### 3. Run EXOHUNTER
+
+Launch the compiled executable:
+
+```bash
+./target/release/EXOHUNTER
+```
+
+### Alternative: Download a precompiled release
+
+You can download the precompiled Linux x86_64 package from the [GitHub Releases](https://github.com/swapnilair1-art/EXOHUNTER/releases/latest) page.
+
+Extract the archive and run:
+
+```bash
+tar -xzf EXOHUNTER-v0.1.0-linux-x86_64.tar.gz
+cd EXOHUNTER-v0.1.0
+./EXOHUNTER
+```
+
+## License
+
+EXOHUNTER is licensed under the Apache License 2.0.
+
+You are free to use, modify and redistribute the software under the terms and conditions of this license.
+
+A copy of the license is available in the `license/LICENSE` file.
+
+For more information, see the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
