@@ -1,13 +1,26 @@
-EXOHUNTER/
+.
+├── Cargo.lock
 ├── Cargo.toml
-└── src/
-    ├── main.rs          // entry point: orchestrate simulation flow
-    ├── data/
-    │   ├── mod.rs       // data module entry
-    │   ├── fetch.rs     // HTTP requests to NASA TAP
-    │   └── model.rs     // Exoplanet struct definition
-    └── sim/
-        ├── mod.rs       // simulation module entry
-        └── detect.rs    // detection logic (e.g., transit method)
-        i think this tructure is good i will just keep this.
-        
+├── dist
+│   └── EXOHUNTER-v0.1.0
+│       ├── EXOHUNTER
+│       └── README.txt
+├── docs
+│   ├── main.md
+│   ├── physics.md
+│   └── simulation.md
+├── EXO1.png
+├── .gitignore
+├── license
+│   └── LICENSE
+├── README.md
+└── src
+    ├── data
+    │   ├── fetch.rs
+    │   ├── model.rs
+    │   └── mod.rs
+    ├── main.rs
+    └── sim
+        ├── body.rs
+        ├── integrate.rs
+        └── mod.rs
