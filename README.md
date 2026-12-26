@@ -81,3 +81,5 @@ You are free to use, modify and redistribute the software under the terms and co
 A copy of the license is available in the `license/LICENSE` file.
 
 For more information, see the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+this is not made by ai.I used a git repo that helps build me a structured repo  b y proving a blank pre structured readme generated in my exixting project folder.The repo name is makedoc made by thatfunnyred
+
