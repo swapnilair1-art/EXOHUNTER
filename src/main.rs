@@ -14,8 +14,17 @@ struct Trail(Vec<[f64; 2]>);
 //i am facing so many uncleared error i think i havent properly donwload bevy or like called from the std lib..i didnt save cargo.toml..maybe i am moving to vim
 fn main (){
     App::new()
-     .add_plugins(DefaultPlugins.set(WindowPlugin{primary_window: Some(Window{title:"EXOHUNTER".into(),resolution:(1280,720).into(),..default()}),..default()})).add_systems(Startup, setup).add_systems(FixedUpdate, physics_step).add_systems(Update,(draw_bodies, draw_trail)).run();
-}//i am not going to do allat
+    .add_plugins(DefaultPlugins.set(WindowPlugin {
+    primary_window: Some(Window {
+        title: "EXOHUNTER".into(),
+        canvas: Some("#bevy".into()),
+        fit_canvas_to_parent: true,
+        ..default()
+    }),
+    ..default()
+}))
+}
+   //i am not going to do allat
 #[derive(Resource)]
 struct SimTime{
 
