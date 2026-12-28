@@ -1,12 +1,10 @@
 <h1 style="font-size: 48px; font-family: 'Courier New''monospace; border-bottom: none; margin-bottom: -12px" align="center">EXOHUNTER</h1> 
  
 <div align="center">
-    <i style="color: #000000aa; margin-bottom: 24px">Your Project Tagline Goes Here</i>
+    <i style="color: #000000aa; margin-bottom: 24px">A bevy based Rust simulatioin</i>
     <p>
-        <a href="YOUR_VERSION_URL"><img src="https://img.shields.io/badge/version-0.0.1-blue?style=flat-square" alt="Version"></a>
+        <a href="https://github.com/swapnilair1-art/EXOHUNTER/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/version-0.0.1-blue?style=flat-square" alt="Version"></a>
         <a href="https://github.com/swapnilair1-art/EXOHUNTER/blob/main/license/LICENSE"><img src="https://img.shields.io/badge/license-LICENSE-green?style=flat-square" alt="License"></a>
-        <a href="YOUR_BUILD_URL"><img src="https://img.shields.io/badge/build-passing-brightgreen?style=flat-square" alt="Build Status"></a>
-        <a href="YOUR_DOWNLOADS"><img src="https://img.shields.io/badge/downloads-0%2B-orange?style=flat-square" alt="Downloads"></a>
     </p>
     <p style="margin-top: -12px">
         <a href="https://github.com/swapnilair1-art/EXOHUNTER/tree/main/docs">Documentation</a> · <a href="https://google.com">Live Demo</a> · <a "https://github.com/swapnilair1-art/EXOHUNTER/issues">Report Bug</a>    </p>
@@ -14,19 +12,18 @@
 
 ## About 
 > EXOHUNTER is a `Rust-based` exoplanet simulation and visualization project built using the `Bevy` game engine.
-It integrates astronomical data acquisition with physics-based simulation to model and visualize celestial bodies and their orbital dynamics. The simulation uses an N-body approach to explore gravitational interactions and celestial motion, with Bevy's ECS (Entity Component System) architecture managing simulation entities and rendering.
+It fetches astronomical data from a nasa api by `reqwest::blocking` with physics-based simulation to model and visualize celestial bodies and their orbital dynamics. The simulation uses an N-body approach to explore gravitational interactions and celestial motion, with Bevy's ECS (entity-compomemt-system)  that does the simulation and the rendering with hot reload.
 
 ## Game Info 
 
 
-- **Astronomical Data Acquisition:** Fetches exoplanet data from an external astronomical data source.
+- **Astronomical Data fetching:** Fetches exoplanet data via nasa api.
 - **Data Processing:** Parses JSON responses into structured Rust data models using Serde.
-- **Celestial Body Representation:** Represents celestial bodies using physical properties such as mass, position and velocity.
+- **Celestial Body Representation:** Represents celestial bodies using physical properties such as mass, position and velocity(under developememt).
 - **N-body Simulation:** Models gravitational interactions between multiple celestial bodies.
 - **Orbital Dynamics:** Simulates changes in celestial body positions and velocities over time.
-- **2D Visualization:** Uses the Bevy game engine to render and visualize the simulation.
+- **2D Visualization:** Uses the Bevy game engine to render and visualize the simulation via hot reload.
 - **ECS Architecture:** Uses Bevy's Entity Component System to manage simulation entities and their t
-
 
  
 ## Installation
@@ -81,5 +78,5 @@ You are free to use, modify and redistribute the software under the terms and co
 A copy of the license is available in the `license/LICENSE` file.
 
 For more information, see the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-this is not made by ai.I used a git repo that helps build me a structured repo  b y proving a blank pre structured readme generated in my exixting project folder.The repo name is makedoc made by thatfunnyred
+AI was not used in any of the processes.
 
