@@ -15,16 +15,19 @@ struct Trail(Vec<[f64; 2]>);
 fn main (){
     App::new()
     .add_plugins(DefaultPlugins.set(WindowPlugin {
-    primary_window: Some(Window {
-        title: "EXOHUNTER".into(),
-        canvas: Some("#bevy".into()),
-        fit_canvas_to_parent: true,
+        primary_window: Some(Window {
+            title: "EXOHUNTER".into(),
+            canvas: Some("#bevy".into()),
+            fit_canvas_to_parent: true,
+            ..default()
+        }),
         ..default()
-    }),
-    ..default()
-}))
-}
-   //i am not going to do allat
+    }))
+    .add_systems(Startup, setup)
+    .add_systems(FixedUpdate, physics_step)
+    .add_systems(Update, (draw_bodies, draw_trail))
+    .run();
+}//i am not going to do allat
 #[derive(Resource)]
 struct SimTime{
 
@@ -61,7 +64,7 @@ Trail(Vec::new()),
 
 
 fn physics_step(
-    time:Res<Time<Fixed>>,
+    _time:Res<Time<Fixed>>,
     mut query:Query<&mut Body>,
     mut counter: Local<u32>
 ){let dt = 0.001;
@@ -122,31 +125,3 @@ fn draw_trail(
         }
     }
 }
-
-//fn main() {
-    // Sun at origin, planet at 1 AU with circular orbit velocity
-  //  let star = Body::new("Sun", 1.0, [0.0, 0.0], [0.0, 0.0]);
-
-    // v = sqrt(G*M/r) with G=4π², M=1, r=1 → v = 2π
-    //let achv = 2.0 * std::f64::consts::PI;
-    //let planet = Body::new("Earth", 3.0e-6, [1.0, 0.0], [0.0, v]);
-
-    //let mut bodies = vec![star, planet];
-
-    //let dt = 0.001;        // ~8.76 hours in years
-    //let total_steps = 10_000;  // ~10 years
-
-    //for step in 0..total_steps {
-     //   verlet_step(&mut bodies, dt);
-
-     //   if step % 1000 == 0 {
-       //     let p = &bodies[1];
-      //      let r = (p.position[0].powi(2) + p.position[1].powi(2)).sqrt();
-       //     println!("step {:5}  x={:8.4}  y={:8.4}  r={:8.5}", step, p.position[0], p.position[1], r);
-       // }
-   // }
-//}
-
-
-//i am afraid to run cargo run.
-//fewww no errors.
