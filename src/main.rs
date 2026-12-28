@@ -1,4 +1,4 @@
-//mod data; bcs web assembly dosent uses blocking..webaassembly sucks
+mod data;
 mod sim;
 
 use sim::body::Body;
