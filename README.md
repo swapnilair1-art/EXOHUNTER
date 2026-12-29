@@ -12,12 +12,12 @@
 
 ## About 
 > EXOHUNTER is a `Rust-based` exoplanet simulation and visualization project built using the `Bevy` game engine.
-It fetches astronomical data from a nasa api by `reqwest::blocking` with physics-based simulation to model and visualize celestial bodies and their orbital dynamics. The simulation uses an N-body approach to explore gravitational interactions and celestial motion, with Bevy's ECS (entity-compomemt-system)  that does the simulation and the rendering with hot reload.
+It will fetch astronomical data from a nasa api by `reqwest::blocking`(In this v.0.1.0 it does not fetches anysata it is just for furthur developement scope) with physics-based simulation to model and visualize celestial bodies and their orbital dynamics. The simulation uses an N-body approach to explore gravitational interactions and celestial motion, with Bevy's ECS (entity-compomemt-system)  that does the simulation and the rendering with hot reload.
 
 ## Game Info 
 
 
-- **Astronomical Data fetching:** Fetches exoplanet data via nasa api.
+
 - **Data Processing:** Parses JSON responses into structured Rust data models using Serde.
 - **Celestial Body Representation:** Represents celestial bodies using physical properties such as mass, position and velocity(under developememt).
 - **N-body Simulation:** Models gravitational interactions between multiple celestial bodies.
