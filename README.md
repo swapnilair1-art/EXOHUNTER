@@ -7,7 +7,7 @@
         <a href="https://github.com/swapnilair1-art/EXOHUNTER/blob/main/license/LICENSE"><img src="https://img.shields.io/badge/license-LICENSE-green?style=flat-square" alt="License"></a>
     </p>
     <p style="margin-top: -12px">
-        <a href="https://github.com/swapnilair1-art/EXOHUNTER/tree/main/docs">Documentation</a> · <a href="https://google.com">Live Demo</a> · <a "https://github.com/swapnilair1-art/EXOHUNTER/issues">Report Bug</a>    </p>
+        <a href="https://github.com/swapnilair1-art/EXOHUNTER/tree/main/docs">Documentation</a> · · <a href= "https://github.com/swapnilair1-art/EXOHUNTER/issues">Report Bug</a>    </p>
 </div>
 
 ## About 
